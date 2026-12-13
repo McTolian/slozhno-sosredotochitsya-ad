@@ -1,5 +1,209 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  font: 18px/1.3 var(--font);
+  color: var(--text);
+  background: var(--canvas) var(--photo) center/cover no-repeat fixed;
+}
+h2,
+h3,
+h4 {
+  font-size: inherit;
+}
+h2,
+.header__theme-menu,
+.decorated-zone {
+  color: var(--nav);
+}
+h4 {
+  font-weight: 400;
+}
+.decorated-zone {
+  position: relative;
+  display: grid;
+  min-block-size: 668px;
+  block-size: 100vh;
+  padding: var(--gutter);
+}
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+}
+.decorated-zone::before {
+  inset: var(--gutter) var(--gutter) auto auto;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+.decorated-zone::after {
+  inset: auto auto var(--gutter) var(--gutter);
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+}
+.header {
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+}
+.record {
+  display: var(--indicator);
+  position: absolute;
+  inset-block-start: var(--gutter);
+  inset-inline-end: calc(var(--gutter) + 9px);
+  gap: 10px;
+  align-items: center;
+  line-height: 25px;
+}
+.record::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+.header__theme-menu,
+.intro {
+  justify-self: end;
+}
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.header__theme-menu-button {
+  text-transform: lowercase;
+  line-height: 18px;
+  padding: 2px 13px 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.header__theme-menu-button:hover {
+  border-color: var(--hover);
+}
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+.header__theme-menu-button:focus {
+  outline: none;
+}
+.header__theme-menu-button:focus-visible {
+  border-bottom-color: currentColor;
+}
+.display {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.825;
+  color: var(--display);
+  text-shadow: 4px 4px var(--shadow);
+}
+.title-decor {
+  background-color: var(--accent);
+  color: var(--stripe);
+}
+.intro {
+  font-weight: bold;
+}
+.content,
+.chapter,
+.stack,
+.gallery,
+.gallery__grid {
+  display: grid;
+  gap: 20px;
+}
+.content {
+  margin: 40px var(--gutter);
+  gap: 50px;
+}
+article p {
+  margin-block-start: 10px;
+}
+article a {
+  color: inherit;
+  text-decoration: none;
+  text-shadow: 2px 2px var(--accent);
+}
+article a:hover {
+  border-bottom: 1px solid;
+}
+article a:focus-visible {
+  outline: 1px solid currentColor;
+}
+.gallery,
+.gallery__grid {
+  gap: var(--gutter);
+}
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-inline-size: 0;
+}
+.footer {
+  place-items: center;
+}
+.footer .display {
+  text-shadow: 2px 2px var(--shadow);
+}
+@media (width>=768px) {
+  :root {
+    --gutter: 20px;
+  }
+  .decorated-zone {
+    min-block-size: 1024px;
+  }
+  .header .display {
+    margin-inline-start: calc(-1 * var(--gutter));
+  }
+  .display {
+    font-size: clamp(7.5rem, 0.5625rem + 14.453125vw, 9.8125rem);
+  }
+  .intro {
+    inline-size: 50%;
+  }
+  .content {
+    margin-block: 60px;
+    gap: 80px;
+  }
+  .chapter {
+    grid-template-columns: 1fr 2fr;
+  }
+  .factors .stack {
+    grid-column: 1/-1;
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gallery__image {
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+  }
+  .gallery__image:first-child,
+  .gallery__image:last-child {
+    grid-column: span 2;
+  }
+  .gallery__image:nth-child(2),
+  .gallery__image:nth-child(3) {
+    grid-row: span 2;
+  }
+}
+@media (width>=1024px) {
+  .decorated-zone {
+    min-block-size: 768px;
+  }
+  .header__theme-menu {
+    place-self: start center;
+  }
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+  .chapter,
+  .factors .stack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chapter:not(.factors) .stack {
+    grid-column: span 2;
+  }
 }

@@ -1,4 +1,14 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  --gutter: 10px;
+  --font: 'IBM Plex Mono', monospace;
+  --canvas: #000028;
+  --photo: url('../images/cover-image-dark.png');
+  --text: #f1b2ce;
+  --accent: #ff0070;
+  --display: #db00ff;
+  --nav: #ff0070;
+  --hover: rgb(255 0 112 / 0.4);
+  --stripe: #000028;
+  --indicator: flex;
+  --shadow: #ff0070;
+}
